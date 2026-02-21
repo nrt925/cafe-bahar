@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Bahar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #964B00;
+            --secondary-color: #F7F7F7;
+            --accent-color: #FFC499;
+            --font-family: 'Poppins', sans-serif;
+            --heading-font-family: 'Playfair Display', serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--secondary-color);
+            scroll-behavior: smooth;
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+            z-index: 1000;
+        }
+        .nav-bar nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-bar nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+        .hero {
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?hyderabadi-cuisine');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        .hero h1 {
+            font-family: var(--heading-font-family);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero .rating {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .hero .cta {
+            background-color: var(--accent-color);
+            color: #333;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0 0.5rem;
+        }
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section h2 {
+            font-family: var(--heading-font-family);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .about p {
+            font-size: 1.2rem;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .menu-item {
+            background-color: #fff;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .menu-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .booking-form input, .booking-form select {
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+        }
+        .booking-form button[type="submit"] {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            grid-column: 1 / -1;
+        }
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .contact iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #25D366;
+            color: #fff;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+        }
+        @media (max-width: 768px) {
+            .nav-bar nav {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 2rem 1rem;
+            }
+            .menu {
+                grid-template-columns: 1fr;
+            }
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            .contact {
+                grid-template-columns: 1fr;
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <nav>
+            <a href="#home">Cafe Bahar</a>
+            <div>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#booking">Booking</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
+    <section id="home" class="hero">
+        <div>
+            <h1>Cafe Bahar</h1>
+            <p class="rating">4.2/5 (49963 reviews)</p>
+            <button class="cta">Book a Table</button>
+            <button class="cta">View Menu</button>
+        </div>
+    </section>
+    <section id="about" class="section about">
+        <h2>About Us</h2>
+        <p>Vibrantly decorated atmosphere for Hyderabadi cuisine, including family meals & curries.</p>
+    </section>
+    <section id="menu" class="section menu-section">
+        <h2>Our Menu</h2>
+        <div class="menu">
+            <div class="menu-item fade-in">
+                <h3>Hyderabadi Dum Biryani</h3>
+                <p>₹250</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Chicken Tikka Masala</h3>
+                <p>₹220</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Mutton Haleem</h3>
+                <p>₹300</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Vegetable Biryani</h3>
+                <p>₹200</p>
+            </div>
+            <div class="menu-item fade-in">
+                <h3>Hyderabadi Chicken Curry</h3>
+                <p>₹280</p>
+            </div>
+        </div>
+    </section>
+    <section id="booking" class="section booking">
+        <h2>Book a Table</h2>
+        <form class="booking-form" action="https://formspree.io/f/REPLACE_FORM_ID" method="POST">
+            <input type="text" name="name" placeholder="Name">
+            <input type="tel" name="phone" placeholder="Phone">
+            <input type="date" name="date">
+            <select name="time">
+                <option value="12:00">12:00 PM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="20:00">8:00 PM</option>
+            </select>
+            <input type="number" name="guests" placeholder="Number of Guests">
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+    <section id="contact" class="section contact">
+        <div>
+            <h2>Get in Touch</h2>
+            <p>Phone: +91 40 2324 3798</p>
+            <p>Address: 3-5, 815/A, Old MLA Quarters Rd, Avanti Nagar, Himayatnagar, Hyderabad, Telangana 500029, India</p>
+        </div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.332420757499!2d78.47621631418865!3d17.39979040565942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93f77f9c32f7%3A0x459c8f92183a34c!2sCafe%20Bahar!5e0!3m2!1sen!2sin!4v1643723401111!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+    <button class="whatsapp-btn" onclick="window.open('https://wa.me/91','_blank')">WhatsApp</button>
+    <div class="footer">
+        &copy; 2023 Cafe Bahar. All Rights Reserved.
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.5 });
+            fadeInElements.forEach((element) => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
